@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopEase — E-Commerce Website | CodeCanvas Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:      #FAFAFA;
+    --white:   #FFFFFF;
+    --charcoal:#18181B;
+    --mid:     #71717A;
+    --light:   #E4E4E7;
+    --violet:  #7C3AED;
+    --violet-lt:#A78BFA;
+    --violet-bg:#EDE9FE;
+    --emerald: #059669;
+    --em-bg:   #D1FAE5;
+    --amber:   #D97706;
+    --am-bg:   #FEF3C7;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--charcoal);
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── BROWSER CHROME MOCKUP ── */
+  .browser-wrapper {
+    background: #F4F4F5;
+    padding: 4px;
+    border-radius: 16px;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.12), 0 8px 24px rgba(0,0,0,0.06);
+  }
+
+  .browser-chrome {
+    background: #E8E8EC;
+    border-radius: 12px 12px 0 0;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .chrome-dots { display:flex; gap:6px; }
+  .chrome-dot  { width:10px; height:10px; border-radius:50%; }
+
+  .chrome-url {
+    flex: 1;
+    background: white;
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 11px;
+    color: var(--mid);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+  }
+
+  /* ── SHOPEASE SITE INSIDE BROWSER ── */
+  .site-nav {
+    background: white;
+    border-bottom: 1px solid var(--light);
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .site-logo {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--charcoal);
+  }
+
+  .site-logo span { color: var(--violet); }
+
+  .site-nav-links {
+    display: flex; gap: 24px;
+  }
+
+  .snl {
+    font-size: 13px; color: var(--mid);
+    font-weight: 500; cursor: default;
+  }
+
+  .site-nav-right {
+    display: flex; gap: 12px; align-items: center;
+  }
+
+  .cart-btn {
+    background: var(--violet);
+    color: white;
+    padding: 7px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  /* Hero banner */
+  .site-hero {
+    background: linear-gradient(135deg, #1E1B4B 0%, #4C1D95 60%, #7C3AED 100%);
+    padding: 48px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .site-hero::after {
+    content: '';
+    position: absolute;
+    top: -40px; right: 80px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+
+  .site-hero-text { z-index: 1; }
+  .hero-promo { font-size: 11px; color: var(--violet-lt); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 10px; }
+  .hero-h1    { font-size: 28px; font-weight: 800; color: white; line-height: 1.15; margin-bottom: 10px; }
+  .hero-sub   { font-size: 13px; color: rgba(255,255,255,0.6); margin-bottom: 20px; }
+  .hero-cta   { background: white; color: var(--violet); padding: 10px 22px; border-radius: 8px; font-size: 13px; font-weight: 700; display: inline-block; }
+
+  .hero-product-img {
+    width: 160px; height: 160px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 64px;
+    z-index: 1;
+    border: 1px solid rgba(255,255,255,0.15);
+    flex-shrink: 0;
+  }
+
+  /* Category strip */
+  .category-strip {
+    display: flex; gap: 8px;
+    padding: 16px 32px;
+    background: white;
+    border-bottom: 1px solid var(--light);
+    overflow-x: auto;
+  }
+
+  .cat-pill {
+    padding: 7px 16px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: default;
+    flex-shrink: 0;
+    border: 1px solid var(--light);
+    color: var(--mid);
+  }
+
+  .cat-pill.active {
+    background: var(--violet-bg);
+    border-color: var(--violet-lt);
+    color: var(--violet);
+  }
+
+  /* Products grid */
+  .products-section { padding: 24px 32px; background: var(--bg); }
+
+  .products-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .products-title  { font-size: 16px; font-weight: 700; }
+  .products-sort   { font-size: 11px; color: var(--mid); }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  .product-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--light);
+    transition: box-shadow 0.2s;
+    cursor: default;
+  }
+
+  .product-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); }
+
+  .product-img {
+    aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+    position: relative;
+  }
+
+  .product-badge {
+    position: absolute; top: 8px; left: 8px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 700;
+  }
+
+  .badge-sale { background: var(--am-bg); color: var(--amber); }
+  .badge-new  { background: var(--em-bg); color: var(--emerald); }
+  .badge-hot  { background: var(--violet-bg); color: var(--violet); }
+
+  .product-info { padding: 12px; }
+  .product-name { font-size: 12px; font-weight: 600; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .product-cat  { font-size: 10px; color: var(--mid); margin-bottom: 8px; }
+
+  .price-row {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .price     { font-size: 13px; font-weight: 800; color: var(--charcoal); }
+  .price-old { font-size: 10px; color: var(--mid); text-decoration: line-through; }
+  .add-btn   { width: 26px; height: 26px; background: var(--violet); color: white; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; cursor: default; }
+
+  /* Cart sidebar strip */
+  .cart-preview {
+    background: white;
+    border-top: 1px solid var(--light);
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .cart-title { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+  .cart-sub   { font-size: 11px; color: var(--mid); }
+  .cart-total { margin-left: auto; font-size: 18px; font-weight: 800; color: var(--violet); }
+  .checkout-btn { background: var(--violet); color: white; padding: 10px 22px; border-radius: 8px; font-size: 13px; font-weight: 700; }
+
+  /* ── PAGE SECTIONS ── */
+  .page-hero {
+    background: var(--charcoal);
+    color: white;
+    padding: 100px 6%;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .ph-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--violet-lt);
+    margin-bottom: 20px;
+  }
+
+  .ph-title {
+    font-size: clamp(42px, 5vw, 68px);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+
+  .ph-title span { color: var(--violet-lt); }
+
+  .ph-desc {
+    font-size: 16px;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.6);
+    max-width: 400px;
+    margin-bottom: 40px;
+  }
+
+  .stat-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .stat-chip {
+    background: rgba(124,58,237,0.15);
+    border: 1px solid rgba(167,139,250,0.25);
+    border-radius: 12px;
+    padding: 14px 20px;
+  }
+
+  .sc-value { font-size: 24px; font-weight: 800; color: var(--violet-lt); }
+  .sc-label { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+  .browser-col { position: relative; }
+
+  .browser-outer {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 48px 120px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.08);
+    animation: rise 0.8s ease both;
+  }
+
+  @keyframes rise {
+    from { opacity:0; transform: translateY(32px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  /* ── FEATURES ── */
+  .feat-section {
+    padding: 96px 6%;
+    background: var(--white);
+  }
+
+  .feat-inner { max-width: 1200px; margin: 0 auto; }
+
+  .feat-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--violet);
+    margin-bottom: 14px;
+  }
+
+  .feat-title {
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 800;
+    margin-bottom: 56px;
+    max-width: 500px;
+    line-height: 1.2;
+  }
+
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .feat-card {
+    border: 1px solid var(--light);
+    border-radius: 16px;
+    padding: 32px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .feat-card:hover { border-color: var(--violet-lt); transform: translateY(-4px); }
+
+  .feat-icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 18px;
+  }
+
+  .fi-v { background: var(--violet-bg); }
+  .fi-e { background: var(--em-bg); }
+  .fi-a { background: var(--am-bg); }
+
+  .feat-name { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .feat-desc { font-size: 13px; color: var(--mid); line-height: 1.65; }
+
+  /* ── CHECKOUT FLOW ── */
+  .flow-section {
+    background: var(--charcoal);
+    color: white;
+    padding: 80px 6%;
+  }
+
+  .flow-inner { max-width: 1200px; margin: 0 auto; }
+
+  .flow-steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 48px;
+  }
+
+  .flow-step {
+    padding: 28px 20px;
+    text-align: center;
+    background: rgba(255,255,255,0.03);
+    position: relative;
+  }
+
+  .flow-step.active { background: rgba(124,58,237,0.2); }
+
+  .step-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0 auto 12px;
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.4);
+  }
+
+  .flow-step.active .step-num {
+    background: var(--violet);
+    color: white;
+  }
+
+  .step-label { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.5); }
+  .flow-step.active .step-label { color: var(--violet-lt); }
+
+  /* Footer */
+  .portfolio-footer {
+    background: var(--bg);
+    border-top: 1px solid var(--light);
+    padding: 40px 6%;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+  }
+
+  .pf-logo { font-size: 16px; font-weight: 800; }
+  .pf-logo span { color: var(--violet); }
+  .pf-tag  { font-size: 12px; color: var(--mid); }
+  .pf-cc   { font-size: 11px; color: #A1A1AA; }
+
+  @media (max-width: 768px) {
+    .page-hero { grid-template-columns: 1fr; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .feat-grid { grid-template-columns: 1fr; }
+    .flow-steps { grid-template-columns: 1fr 1fr; }
+    .stat-chips { flex-direction: column; }
+    .site-nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── PAGE HERO ── -->
+<div class="page-hero">
+  <div>
+    <div class="ph-eyebrow">CodeCanvas Portfolio · E-Commerce Website</div>
+    <h1 class="ph-title">Shop<span>Ease</span><br>Online Store</h1>
+    <p class="ph-desc">
+      A complete e-commerce platform built for a Ugandan fashion retailer — featuring product management, secure checkout, mobile money integration, and a full admin dashboard.
+    </p>
+    <div class="stat-chips">
+      <div class="stat-chip"><div class="sc-value">200+</div><div class="sc-label">Products Listed</div></div>
+      <div class="stat-chip"><div class="sc-value">MTN</div><div class="sc-label">MoMo Payments</div></div>
+      <div class="stat-chip"><div class="sc-value">2x</div><div class="sc-label">Sales Increase</div></div>
+      <div class="stat-chip"><div class="sc-value">6 Wks</div><div class="sc-label">Delivery Time</div></div>
+    </div>
+  </div>
+
+  <div class="browser-col">
+    <div class="browser-outer">
+
+      <!-- Browser chrome -->
+      <div class="browser-wrapper" style="border-radius:0;padding:0;">
+        <div class="browser-chrome" style="border-radius:0;">
+          <div class="chrome-dots">
+            <div class="chrome-dot" style="background:#FF5F57;"></div>
+            <div class="chrome-dot" style="background:#FFBD2E;"></div>
+            <div class="chrome-dot" style="background:#28CA41;"></div>
+          </div>
+          <div class="chrome-url">shopease.co.ug</div>
+        </div>
+      </div>
+
+      <!-- Site nav -->
+      <div class="site-nav">
+        <div class="site-logo">Shop<span>Ease</span></div>
+        <div class="site-nav-links">
+          <span class="snl">Women</span>
+          <span class="snl">Men</span>
+          <span class="snl">Accessories</span>
+          <span class="snl">Sale</span>
+        </div>
+        <div class="site-nav-right">
+          <div class="cart-btn">🛒 Cart (3)</div>
+        </div>
+      </div>
+
+      <!-- Site Hero Banner -->
+      <div class="site-hero">
+        <div class="site-hero-text">
+          <div class="hero-promo">✨ New Arrivals — Kampala Edition</div>
+          <div class="hero-h1">Dress for<br>the Season</div>
+          <div class="hero-sub">Free delivery within Kampala on orders above UGX 50,000</div>
+          <div class="hero-cta">Shop Now →</div>
+        </div>
+        <div class="hero-product-img">👗</div>
+      </div>
+
+      <!-- Category pills -->
+      <div class="category-strip">
+        <div class="cat-pill active">All Items</div>
+        <div class="cat-pill">👗 Dresses</div>
+        <div class="cat-pill">👔 Formal</div>
+        <div class="cat-pill">👟 Shoes</div>
+        <div class="cat-pill">👜 Bags</div>
+        <div class="cat-pill">💍 Jewellery</div>
+        <div class="cat-pill">🧥 Outerwear</div>
+      </div>
+
+      <!-- Products -->
+      <div class="products-section">
+        <div class="products-header">
+          <div class="products-title">Trending Now</div>
+          <div class="products-sort">Sort: Best Selling ▾</div>
+        </div>
+        <div class="products-grid">
+          <div class="product-card">
+            <div class="product-img" style="background:#FEF3C7;">
+              👗
+              <div class="product-badge badge-sale">−30%</div>
+            </div>
+            <div class="product-info">
+              <div class="product-name">Floral Ankara Dress</div>
+              <div class="product-cat">Women · Dresses</div>
+              <div class="price-row">
+                <div><span class="price">UGX 85K</span><br><span class="price-old">120K</span></div>
+                <div class="add-btn">+</div>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-img" style="background:#EDE9FE;">
+              👔
+              <div class="product-badge badge-new">NEW</div>
+            </div>
+            <div class="product-info">
+              <div class="product-name">Slim Fit Kaftan</div>
+              <div class="product-cat">Men · Formal</div>
+              <div class="price-row">
+                <div><span class="price">UGX 120K</span></div>
+                <div class="add-btn">+</div>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-img" style="background:#D1FAE5;">
+              👜
+              <div class="product-badge badge-hot">HOT</div>
+            </div>
+            <div class="product-info">
+              <div class="product-name">Leather Tote Bag</div>
+              <div class="product-cat">Accessories · Bags</div>
+              <div class="price-row">
+                <div><span class="price">UGX 200K</span></div>
+                <div class="add-btn">+</div>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-img" style="background:#FEF9EC;">
+              👟
+            </div>
+            <div class="product-info">
+              <div class="product-name">Classic Loafers</div>
+              <div class="product-cat">Shoes · Casual</div>
+              <div class="price-row">
+                <div><span class="price">UGX 145K</span></div>
+                <div class="add-btn">+</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cart preview -->
+      <div class="cart-preview">
+        <div>🛒</div>
+        <div>
+          <div class="cart-title">3 items in cart</div>
+          <div class="cart-sub">Floral Ankara Dress, Leather Bag, Loafers</div>
+        </div>
+        <div class="cart-total">UGX 430K</div>
+        <div class="checkout-btn">Checkout →</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── FEATURES ── -->
+<div class="feat-section">
+  <div class="feat-inner">
+    <div class="feat-eyebrow">What Was Built</div>
+    <h2 class="feat-title">A complete end-to-end<br>e-commerce experience</h2>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-icon fi-v">🛍️</div>
+        <div class="feat-name">Product Management</div>
+        <p class="feat-desc">Full admin panel to add, edit, and manage 200+ products with variants (size, colour), inventory tracking, and low-stock alerts.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon fi-e">💳</div>
+        <div class="feat-name">Secure Payments</div>
+        <p class="feat-desc">MTN Mobile Money, Airtel Money, and Visa card integration via Flutterwave. Automatic payment confirmation and order processing.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon fi-a">🚚</div>
+        <div class="feat-name">Delivery Management</div>
+        <p class="feat-desc">Zone-based delivery pricing for Kampala and upcountry. Integration with DeliveryGo for real-time parcel tracking by customers.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon fi-v">📊</div>
+        <div class="feat-name">Sales Dashboard</div>
+        <p class="feat-desc">Revenue charts, top-selling products, customer analytics, and daily/monthly sales reports exportable to Excel.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon fi-e">⭐</div>
+        <div class="feat-name">Reviews & Ratings</div>
+        <p class="feat-desc">Verified purchase reviews, star ratings, and photo uploads. Customers can only review products they actually bought.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon fi-a">📱</div>
+        <div class="feat-name">Mobile-First Design</div>
+        <p class="feat-desc">Fully responsive layout optimised for smartphones — 78% of Uganda's online shoppers browse on mobile.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CHECKOUT FLOW ── -->
+<div class="flow-section">
+  <div class="flow-inner">
+    <div class="feat-eyebrow" style="color:var(--violet-lt);">Checkout Experience</div>
+    <h2 style="font-size:clamp(24px,3vw,36px);font-weight:800;color:white;">5-step checkout in under 60 seconds</h2>
+    <div class="flow-steps">
+      <div class="flow-step active">
+        <div class="step-num">1</div>
+        <div class="step-label">Browse & Add to Cart</div>
+      </div>
+      <div class="flow-step active">
+        <div class="step-num">2</div>
+        <div class="step-label">Review Cart</div>
+      </div>
+      <div class="flow-step active">
+        <div class="step-num">3</div>
+        <div class="step-label">Delivery Details</div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">4</div>
+        <div class="step-label">Mobile Money Payment</div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">5</div>
+        <div class="step-label">Order Confirmed 🎉</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer class="portfolio-footer">
+  <div class="pf-logo">Shop<span>Ease</span></div>
+  <div class="pf-tag">Website Development · E-Commerce · 2026</div>
+  <div class="pf-cc">A CodeCanvas Project · elijahenrique8@gmail.com</div>
+</footer>
+
+</body>
+</html>
